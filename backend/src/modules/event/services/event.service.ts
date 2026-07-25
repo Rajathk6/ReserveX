@@ -9,7 +9,7 @@ export class EventService {
   constructor(private readonly eventRepository = new EventRepository()) {}
 
   async create(dto: CreateEventDTO, organizerId: string) {
-    return this.eventRepository.create({
+    const response = await this.eventRepository.create({
       title: dto.title,
       description: dto.description,
       startTime: dto.startTime,
@@ -30,6 +30,11 @@ export class EventService {
         },
       },
     });
+
+    await redisService.del(CACHE_KEY.EVENT(response.id));
+    await redisService.deleteByPattern(CACHE_KEY.EVENTS_LIST + ':*');
+
+    return response;
   }
 
   async getAll(dto: EventFilterDTO) {
@@ -81,10 +86,20 @@ export class EventService {
   }
 
   async update(id: string, dto: UpdateEventDTO) {
-    return this.eventRepository.update(id, dto);
+    const response = await this.eventRepository.update(id, dto);
+
+    await redisService.del(CACHE_KEY.EVENT(response.id));
+    await redisService.deleteByPattern(CACHE_KEY.EVENTS_LIST + ':*');
+
+    return response;
   }
 
   async delete(id: string) {
-    return this.eventRepository.delete(id);
+    const response = await this.eventRepository.delete(id);
+
+    await redisService.del(CACHE_KEY.EVENT(response.id));
+    await redisService.deleteByPattern(CACHE_KEY.EVENTS_LIST + ':*');
+
+    return response;
   }
 }

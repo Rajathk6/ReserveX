@@ -43,6 +43,20 @@ export class RedisService {
   async flush() {
     await redis.flushDb();
   }
+
+  async deleteByPattern(pattern: string) {
+    const keys: string[] = [];
+
+    for await (const key of redis.scanIterator({
+      MATCH: pattern,
+    })) {
+      keys.push(...key);
+    }
+
+    if (keys.length === 0) return;
+
+    await redis.del(keys);
+  }
 }
 
 export const redisService = new RedisService();
