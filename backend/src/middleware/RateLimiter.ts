@@ -1,6 +1,7 @@
 import { NextFunction, Request, Response } from 'express';
 import { redisService } from '../modules/core/services/redis.service.js';
 import { TooManyRequestsError } from '../errors/appErrors.js';
+import logger from '../config/logger.js';
 
 interface RateLimitOptions {
   limit: number;
@@ -11,16 +12,17 @@ export function rateLimiter(options: RateLimitOptions) {
   return async (req: Request, res: Response, next: NextFunction) => {
     const key = `rate-limit:${req.ip}:${req.route.path}`;
 
-    const exists = await redisService.exists(key);
     const count = await redisService.incr(key);
-    if (!exists) {
+
+    if (count === 1) {
       await redisService.expire(key, options.windowSec);
     }
+    logger.info({ count });
 
     if (count > options.limit) {
-      throw new TooManyRequestsError('Too Many Requests, Rate Limit Exceeded');
+      logger.warn('Rate limit exceeded');
+      throw new TooManyRequestsError('Rate limit exceeded.');
     }
-
     next();
   };
 }
