@@ -33,11 +33,11 @@ export class RedisService {
   }
 
   async incr(key: string) {
-    await redis.incr(key);
+    return await redis.incr(key);
   }
 
   async expire(key: string, sec: number) {
-    await redis.expire(key, sec);
+    return await redis.expire(key, sec);
   }
 
   async flush() {
