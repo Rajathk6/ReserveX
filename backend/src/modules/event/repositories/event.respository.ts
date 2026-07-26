@@ -15,6 +15,34 @@ export class EventRepository {
       where: {
         id,
       },
+      select: {
+        id: true,
+        title: true,
+        description: true,
+        startTime: true,
+        endTime: true,
+        status: true,
+        createdAt: true,
+        updatedAt: true,
+        city: {
+          select: {
+            id: true,
+            name: true,
+          },
+        },
+        venue: {
+          select: {
+            id: true,
+            name: true,
+          },
+        },
+        organizer: {
+          select: {
+            id: true,
+            fullName: true,
+          },
+        },
+      },
     });
   }
 
@@ -61,6 +89,22 @@ export class EventRepository {
         take: dto.limit,
         orderBy: {
           createdAt: 'desc',
+        },
+        select: {
+          id: true,
+          title: true,
+          startTime: true,
+          createdAt: true,
+          city: {
+            select: {
+              name: true,
+            },
+          },
+          venue: {
+            select: {
+              name: true,
+            },
+          },
         },
       }),
 

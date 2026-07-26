@@ -13,3 +13,10 @@ export class AppError extends Error {
     this.name = 'AppError';
   }
 }
+
+export class TooManyRequestsError extends Error {
+  constructor(public readonly message: string) {
+    super(message);
+    this.name = 'TooManyRequestsError';
+  }
+}

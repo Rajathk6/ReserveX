@@ -8,6 +8,7 @@ import {
   eventFilterSchema,
   eventIdParamSchema,
 } from '../validators/event.validator.js';
+import { rateLimiter } from '../../../middleware/RateLimiter.js';
 
 const eventRouter = Router();
 const eventController = new EventController();
@@ -22,12 +23,14 @@ eventRouter.post(
 
 eventRouter.get(
   '/',
+  rateLimiter({ limit: 100, windowSec: 60 }),
   validationHandler(eventFilterSchema, 'query'),
   eventController.getAll.bind(eventController),
 );
 
 eventRouter.get(
   '/:id',
+  rateLimiter({ limit: 100, windowSec: 60 }),
   validationHandler(eventIdParamSchema, 'params'),
   eventController.get.bind(eventController),
 );

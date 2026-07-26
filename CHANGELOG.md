@@ -71,7 +71,7 @@
 
 ## v0.6.0 - Venue and Seat Management
 
-## Added
+### Added
 
 - Seat module added.
 - Automatic seat generation.
@@ -82,7 +82,7 @@
 
 ## v0.7.0 - Booking Management
 
-## Added
+### Added
 
 - Booking module
 - Booking APIs
@@ -92,3 +92,24 @@
 - Seat locking
 - Reservation expiration
 - Booking cancellation
+
+## v0.8.0 - Redis Integration
+
+### Added
+
+- Redis integration
+- Event list caching
+- Event detail caching
+- Dynamic cache keys
+- Cache invalidation
+- API rate limiting
+- Graceful Redis fallbacks
+- Shared Redis infrastructure
+
+### Improvements
+
+- Reduced repeated database queries
+- Improved API response times
+- Centralized Redis abstraction
+- Production-friendly cache management
+- Cleaner infrastructure organization

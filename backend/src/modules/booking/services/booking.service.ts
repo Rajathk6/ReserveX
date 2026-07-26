@@ -26,12 +26,12 @@ export class BookingService {
       throw new AppError(400, 'Event is not published');
     }
 
-    const seat = await this.seatRepository.getById(event.venueId, dto.seatId);
+    const seat = await this.seatRepository.getById(event.venue.id, dto.seatId);
     if (!seat) {
       throw new AppError(404, 'Seat Not Found');
     }
 
-    if (seat.venueId !== event.venueId) {
+    if (seat.venueId !== event.venue.id) {
       throw new AppError(400, 'Seat does not belong to this event.');
     }
 
