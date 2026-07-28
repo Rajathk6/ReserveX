@@ -3,3 +3,7 @@ export const QUEUE_NAME = {
   EMAIL: 'email',
   REFRESH_TOKEN_CLEANUP: 'refresh-token-cleanup',
 } as const;
+
+export const JOB_NAME = {
+  BOOKING_EXPIRATION: 'expire-booking',
+} as const;
