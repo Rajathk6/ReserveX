@@ -24,6 +24,7 @@
     "@prisma/adapter-pg": "^7.8.0",
     "@prisma/client": "^6.19.2",
     "bcrypt": "^6.0.0",
+    "bullmq": "^5.81.2",
     "cookie-parser": "^1.4.7",
     "envalid": "^8.2.0",
     "express": "^5.2.1",
