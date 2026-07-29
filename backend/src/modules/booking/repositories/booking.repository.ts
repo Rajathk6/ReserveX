@@ -1,5 +1,6 @@
 import { BookingStatus, Prisma } from '@prisma/client';
 import { prisma } from '../../../config/database.js';
+import { BookingIdParamDTO } from '../types/booking.type.js';
 
 export class BookingRepository {
   async create(data: Prisma.bookingCreateInput, db: Prisma.TransactionClient) {
@@ -80,9 +81,10 @@ export class BookingRepository {
     });
   }
 
-  async expireReservations(db: Prisma.TransactionClient = prisma) {
-    return db.booking.updateMany({
+  async expireReservations(data: BookingIdParamDTO, db: Prisma.TransactionClient = prisma) {
+    return db.booking.update({
       where: {
+        id: data.bookingId,
         status: BookingStatus.RESERVED,
         expiresAt: {
           lte: new Date(),
