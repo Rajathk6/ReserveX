@@ -55,13 +55,11 @@ export class EmailProcessor {
       subject: 'Booking Confirmation',
       html,
     };
-    console.log('processor check');
     try {
       await this.emailService.send(options);
     } catch (error) {
       logger.error(error);
       throw error;
     }
-    console.log('email sent');
   }
 }

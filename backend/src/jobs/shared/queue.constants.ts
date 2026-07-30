@@ -7,6 +7,11 @@ export const QUEUE_NAME = {
 export const JOB_NAME = {
   BOOKING_EXPIRATION: 'expire-booking',
   REFRESH_TOKEN_CLEANUP: 'refresh-token-cleanup',
-  USER_VERIFICATION_EMAIL: 'user-verification-email',
+} as const;
+
+export const EMAIL_JOB_NAME = {
+  USER_REGISTRATION_EMAIL: 'user-registration-email',
   BOOKING_CONFIRMATION_EMAIL: 'booking-confirmation-email',
 } as const;
+
+export type EmailJobName = (typeof EMAIL_JOB_NAME)[keyof typeof EMAIL_JOB_NAME];
