@@ -17,6 +17,14 @@ export class BookingRepository {
       select: {
         status: true,
         expiresAt: true,
+        createdAt: true,
+        user: {
+          select: {
+            id: true,
+            fullName: true,
+            email: true,
+          },
+        },
         seat: {
           select: {
             id: true,

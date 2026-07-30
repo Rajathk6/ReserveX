@@ -9,12 +9,14 @@ import env from '../../../config/env.js';
 import { hashPassword, verifyPassword } from '../utils/password.js';
 import { generateRefreshToken, generateRefreshTokenHash } from '../utils/refreshToken.js';
 import { RefreshTokenCleanupProducer } from '../../../jobs/refreshToken/refreshToken.producer.js';
+import { EmailProducer } from '../../../jobs/email/email.producer.js';
 
 export class AuthService {
   constructor(
     private readonly userRepository = new UserRepository(),
     private readonly refreshTokenRepository = new RefreshTokenRepository(),
     private readonly refreshTokenCleanupProducer = new RefreshTokenCleanupProducer(),
+    private readonly emailProvider = new EmailProducer(),
   ) {}
 
   // register user
@@ -31,6 +33,8 @@ export class AuthService {
       email: data.email,
       passwordHash: hashedPassword,
     });
+
+    this.emailProvider.sendRegistrationEmail(user.id);
 
     return user;
   }
