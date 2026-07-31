@@ -1,6 +1,6 @@
 {
   "name": "@reservex/backend",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "Production-inspired ticket booking backend.",
   "main": "dist/index.js",
   "scripts": {
@@ -11,7 +11,8 @@
     "format": "prettier . --write",
     "prepare": "husky",
     "postinstall": "prisma generate",
-    "seed": "tsx prisma/scripts/seed.ts"
+    "seed": "tsx prisma/scripts/seed.ts",
+    "worker": "tsx src/jobs/index.ts"
   },
   "keywords": [],
   "author": "",
@@ -21,9 +22,12 @@
     "node": ">=22"
   },
   "dependencies": {
+    "@bull-board/api": "^8.4.0",
+    "@bull-board/express": "^8.4.0",
     "@prisma/adapter-pg": "^7.8.0",
     "@prisma/client": "^6.19.2",
     "bcrypt": "^6.0.0",
+    "bullmq": "^5.81.2",
     "cookie-parser": "^1.4.7",
     "envalid": "^8.2.0",
     "express": "^5.2.1",
@@ -34,6 +38,7 @@
     "pino": "^10.3.1",
     "pino-http": "^11.0.0",
     "redis": "^6.1.0",
+    "resend": "^6.18.1",
     "zod": "^4.4.3"
   },
   "devDependencies": {
@@ -42,6 +47,7 @@
     "@types/cookie-parser": "^1.4.10",
     "@types/express": "^5.0.6",
     "@types/jsonwebtoken": "^9.0.10",
+    "@types/ms": "^2.1.0",
     "@types/node": "^26.1.0",
     "dotenv": "^17.4.2",
     "eslint": "^10.6.0",

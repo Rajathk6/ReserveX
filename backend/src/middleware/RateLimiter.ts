@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from 'express';
-import { redisService } from '../modules/core/services/redis.service.js';
+import { redisService } from '../infrastructure/redis/services/redis.service.js';
 import { TooManyRequestsError } from '../errors/appErrors.js';
 import logger from '../config/logger.js';
 

@@ -1,4 +1,4 @@
-import { EventFilterDTO } from '../../event/types/event.type.js';
+import { EventFilterDTO } from '../../../modules/event/types/event.type.js';
 
 export function buildEventsListCacheKey(dto: EventFilterDTO): string {
   const params = new URLSearchParams();

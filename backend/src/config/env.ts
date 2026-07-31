@@ -14,6 +14,9 @@ const env = cleanEnv(process.env, {
   JWT_ACCESS_EXPIRES_IN: str(),
   JWT_REFRESH_SECRET: str(),
   JWT_REFRESH_EXPIRES_IN: str(),
+  BOOKING_EXPIRATION: str(),
+  RESEND_API_KEY: str(),
+  EMAIL_FROM: str(),
 });
 
 export default env;

@@ -1,3 +1,5 @@
+import ms, { type StringValue } from 'ms';
+
 import { BookingStatus, EventStatus } from '@prisma/client';
 import { AppError } from '../../../errors/appErrors.js';
 import { EventRepository } from '../../event/repositories/event.respository.js';
@@ -9,12 +11,15 @@ import {
   EventBookingParamDTO,
 } from '../types/booking.type.js';
 import { prisma } from '../../../config/database.js';
+import { BookingProducer } from '../../../jobs/booking/booking.producer.js';
+import env from '../../../config/env.js';
 
 export class BookingService {
   constructor(
     private readonly bookingRepository = new BookingRepository(),
     private readonly eventRepository = new EventRepository(),
     private readonly seatRepository = new SeatRepository(),
+    private readonly bookingProducer = new BookingProducer(),
   ) {}
 
   async createBooking(dto: CreateBookingDTO, eventData: EventBookingParamDTO, userId: string) {
@@ -46,7 +51,7 @@ export class BookingService {
         throw new AppError(409, 'Seat is already reserved');
       }
 
-      const expiresAt = new Date(Date.now() + 5 * 60 * 1000);
+      const expiresAt = new Date(Date.now() + ms(env.BOOKING_EXPIRATION as StringValue));
 
       const booking = await this.bookingRepository.create(
         {
@@ -70,6 +75,11 @@ export class BookingService {
         },
         tx,
       );
+
+      const delay = expiresAt.getTime() - Date.now();
+
+      this.bookingProducer.scheduleBookingExpiration(booking.id, delay);
+
       return booking;
     });
   }

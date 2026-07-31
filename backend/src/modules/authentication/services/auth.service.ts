@@ -8,11 +8,15 @@ import { RefreshTokenRepository } from '../repositories/refreshToken.repository.
 import env from '../../../config/env.js';
 import { hashPassword, verifyPassword } from '../utils/password.js';
 import { generateRefreshToken, generateRefreshTokenHash } from '../utils/refreshToken.js';
+import { RefreshTokenCleanupProducer } from '../../../jobs/refreshToken/refreshToken.producer.js';
+import { EmailProducer } from '../../../jobs/email/email.producer.js';
 
 export class AuthService {
   constructor(
     private readonly userRepository = new UserRepository(),
     private readonly refreshTokenRepository = new RefreshTokenRepository(),
+    private readonly refreshTokenCleanupProducer = new RefreshTokenCleanupProducer(),
+    private readonly emailProvider = new EmailProducer(),
   ) {}
 
   // register user
@@ -29,6 +33,8 @@ export class AuthService {
       email: data.email,
       passwordHash: hashedPassword,
     });
+
+    this.emailProvider.sendRegistrationEmail(user.id);
 
     return user;
   }
@@ -53,11 +59,15 @@ export class AuthService {
     const refreshToken = generateRefreshToken();
     const refreshTokenHash = generateRefreshTokenHash(refreshToken);
 
-    await this.refreshTokenRepository.create({
+    const refreshTokenData = await this.refreshTokenRepository.create({
       tokenHash: refreshTokenHash,
       userId: user.id,
       expiresAt: new Date(Date.now() + ms(env.JWT_REFRESH_EXPIRES_IN as ms.StringValue)),
     });
+
+    const delay = new Date(refreshTokenData.expiresAt).getTime() - Date.now();
+
+    this.refreshTokenCleanupProducer.scheduleRefreshTokenCleanup(refreshTokenData.tokenHash, delay);
 
     return {
       id: user.id,
