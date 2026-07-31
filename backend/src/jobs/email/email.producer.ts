@@ -1,6 +1,8 @@
 import { Queue } from 'bullmq';
-import { EMAIL_JOB_NAME, QUEUE_NAME } from '../shared/queue.constants.js';
+
+import { QUEUE_NAME } from '../shared/queue.constants.js';
 import { connection } from '../shared/bullmq.js';
+import { EMAIL_JOB_NAME } from './email.constants.js';
 
 export const emailQueue = new Queue(QUEUE_NAME.EMAIL, { connection });
 
@@ -11,7 +13,6 @@ export class EmailProducer {
       { userId },
       {
         attempts: 3,
-
         backoff: {
           type: 'exponential',
           delay: 2000,
@@ -26,7 +27,6 @@ export class EmailProducer {
       { bookingId },
       {
         attempts: 5,
-
         backoff: {
           type: 'exponential',
           delay: 2000,

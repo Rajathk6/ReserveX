@@ -22,14 +22,13 @@ export class RedisService {
 
   async set(key: string, value: unknown, ttl?: number) {
     if (!this.isAvailable()) return;
+
     try {
       const serialized = JSON.stringify(value);
-
       if (ttl) {
         await redis.set(key, serialized, {
           EX: ttl,
         });
-
         return;
       }
 
@@ -41,6 +40,7 @@ export class RedisService {
 
   async del(key: string) {
     if (!this.isAvailable()) return;
+
     try {
       await redis.del(key);
     } catch (error) {
@@ -50,6 +50,7 @@ export class RedisService {
 
   async exists(key: string) {
     if (!this.isAvailable()) return;
+
     try {
       return (await redis.exists(key)) === 1;
     } catch (error) {
@@ -59,6 +60,7 @@ export class RedisService {
 
   async incr(key: string) {
     if (!this.isAvailable()) return 0;
+
     try {
       return await redis.incr(key);
     } catch (error) {
@@ -69,6 +71,7 @@ export class RedisService {
 
   async expire(key: string, sec: number) {
     if (!this.isAvailable()) return;
+
     try {
       return await redis.expire(key, sec);
     } catch (error) {
@@ -79,6 +82,7 @@ export class RedisService {
 
   async flush() {
     if (!this.isAvailable()) return;
+
     try {
       await redis.flushDb();
     } catch (error) {

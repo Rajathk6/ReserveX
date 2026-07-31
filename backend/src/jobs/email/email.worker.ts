@@ -1,9 +1,10 @@
 import { Worker } from 'bullmq';
 
 import { EmailProcessor } from './email.processor.js';
-import { EMAIL_JOB_NAME, EmailJobName, QUEUE_NAME } from '../shared/queue.constants.js';
+import { QUEUE_NAME } from '../shared/queue.constants.js';
 import { connection } from '../shared/bullmq.js';
 import { backgroundJobsLogger } from '../shared/Logs.js';
+import { EMAIL_JOB_NAME, EmailJobName } from './email.constants.js';
 
 const emailProcessor = new EmailProcessor();
 
@@ -20,14 +21,12 @@ export const emailWorker = new Worker(
 
   async (job) => {
     const handler = handlers[job.name as EmailJobName];
-
     if (!handler) {
       throw new Error(`Unknown job: ${job.name}`);
     }
 
     await handler(job.data);
   },
-
   { connection },
 );
 

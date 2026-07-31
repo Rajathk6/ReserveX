@@ -113,3 +113,28 @@
 - Centralized Redis abstraction
 - Production-friendly cache management
 - Cleaner infrastructure organization
+
+## v0.9.0 - BullMQ Integration
+
+### Added
+
+- BullMQ integration
+- Shared queue infrastructure
+- Booking expiration queue
+- Email queue
+- Refresh token cleanup queue
+- Producer–Worker–Processor architecture
+- Delayed job scheduling
+- Automatic retries with exponential backoff
+- Failed job inspection
+- Shared worker lifecycle logging
+- Bull Board integration
+
+### Improvements
+
+- Removed synchronous email delivery from HTTP requests
+- Replaced cron-based cleanup with delayed jobs
+- Reduced coupling between business services and infrastructure
+- Standardized background job architecture across modules
+- Improved reliability through retry and failure recovery
+- Established a scalable foundation for future asynchronous features

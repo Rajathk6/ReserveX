@@ -6,7 +6,6 @@ export class RefreshTokenCleanupProcessor {
 
   async TokenCleanup(refreshTokenHash: string) {
     const token = await this.refreshTokenRepository.findByTokenHash(refreshTokenHash);
-
     if (!token) {
       return;
     }

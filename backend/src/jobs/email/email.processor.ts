@@ -54,6 +54,7 @@ export class EmailProcessor {
       subject: 'Booking Confirmation',
       html,
     };
+
     try {
       await this.emailService.send(options);
     } catch (error) {
