@@ -1,7 +1,7 @@
 import { AppError } from '../../../errors/appErrors.js';
-import { CACHE_KEY, CACHE_TTL } from '../../core/constants/cache.constants.js';
-import { redisService } from '../../core/services/redis.service.js';
-import { buildEventsListCacheKey } from '../../core/utils/eventCache.util.js';
+import { CACHE_KEY, CACHE_TTL } from '../../../infrastructure/redis/constants/cache.constants.js';
+import { redisService } from '../../../infrastructure/redis/services/redis.service.js';
+import { buildEventsListCacheKey } from '../../../infrastructure/redis/utils/eventCache.util.js';
 import { EventRepository } from '../repositories/event.respository.js';
 import { CreateEventDTO, EventFilterDTO, UpdateEventDTO } from '../types/event.type.js';
 
