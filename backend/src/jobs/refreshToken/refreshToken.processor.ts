@@ -1,3 +1,4 @@
+import logger from '../../config/logger.js';
 import { RefreshTokenRepository } from '../../modules/authentication/repositories/refreshToken.repository.js';
 
 export class RefreshTokenCleanupProcessor {
@@ -9,7 +10,11 @@ export class RefreshTokenCleanupProcessor {
     if (!token) {
       return;
     }
-
-    await this.refreshTokenRepository.delete(token.id);
+    try {
+      await this.refreshTokenRepository.delete(token.id);
+    } catch (error) {
+      logger.error(error);
+      throw error;
+    }
   }
 }

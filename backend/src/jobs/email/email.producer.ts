@@ -6,10 +6,32 @@ export const emailQueue = new Queue(QUEUE_NAME.EMAIL, { connection });
 
 export class EmailProducer {
   async sendRegistrationEmail(userId: string) {
-    await emailQueue.add(EMAIL_JOB_NAME.USER_REGISTRATION_EMAIL, { userId });
+    await emailQueue.add(
+      EMAIL_JOB_NAME.USER_REGISTRATION_EMAIL,
+      { userId },
+      {
+        attempts: 3,
+
+        backoff: {
+          type: 'exponential',
+          delay: 2000,
+        },
+      },
+    );
   }
 
   async sendBookingConfirmationEmail(bookingId: string) {
-    await emailQueue.add(EMAIL_JOB_NAME.BOOKING_CONFIRMATION_EMAIL, { bookingId });
+    await emailQueue.add(
+      EMAIL_JOB_NAME.BOOKING_CONFIRMATION_EMAIL,
+      { bookingId },
+      {
+        attempts: 5,
+
+        backoff: {
+          type: 'exponential',
+          delay: 2000,
+        },
+      },
+    );
   }
 }
