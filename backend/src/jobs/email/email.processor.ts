@@ -1,5 +1,4 @@
 import logger from '../../config/logger.js';
-import { AppError } from '../../errors/appErrors.js';
 import { EmailService } from '../../infrastructure/email/services/email.service.js';
 import { bookingConfirmationTemplate } from '../../infrastructure/email/templates/bookingConfirmation.js';
 import { registrationTemplate } from '../../infrastructure/email/templates/registration.template.js';
@@ -16,7 +15,7 @@ export class EmailProcessor {
   async sendRegistrationEmail(userId: string) {
     const user = await this.userRepository.findById(userId);
     if (!user) {
-      throw new AppError(404, 'User Not Found');
+      return;
     }
 
     const html = registrationTemplate({

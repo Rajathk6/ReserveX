@@ -4,11 +4,16 @@ import { SendEmailOptions } from '../types/emailReceipt.js';
 
 export class EmailService {
   async send(options: SendEmailOptions) {
-    await resend.emails.send({
+    const { data, error } = await resend.emails.send({
       from: env.EMAIL_FROM,
       to: options.to,
       subject: options.subject,
       html: options.html,
     });
+    if (error) {
+      throw new Error(`Resend (${error.statusCode}): ${error.message}`);
+    }
+
+    return data;
   }
 }
