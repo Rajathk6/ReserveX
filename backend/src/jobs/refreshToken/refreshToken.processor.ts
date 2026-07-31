@@ -10,6 +10,7 @@ export class RefreshTokenCleanupProcessor {
     if (!token) {
       return;
     }
+
     try {
       await this.refreshTokenRepository.delete(token.id);
     } catch (error) {

@@ -1,7 +1,9 @@
 import { Worker } from 'bullmq';
+
 import { EmailProcessor } from './email.processor.js';
 import { EMAIL_JOB_NAME, EmailJobName, QUEUE_NAME } from '../shared/queue.constants.js';
 import { connection } from '../shared/bullmq.js';
+import { backgroundJobsLogger } from '../shared/Logs.js';
 
 const emailProcessor = new EmailProcessor();
 
@@ -28,3 +30,5 @@ export const emailWorker = new Worker(
 
   { connection },
 );
+
+backgroundJobsLogger(emailWorker);
